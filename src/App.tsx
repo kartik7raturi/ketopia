@@ -17,6 +17,7 @@ import Header from "./components/Header";
 import Footer from "./components/Footer";
 import Community from "./components/Community";
 import RequirePlan from "./components/auth/RequirePlan";
+import RouteSEO from "@/components/seo/RouteSEO";
 
 // Lazy-loaded routes (code-splitting)
 const Profile = lazy(() => import("./pages/Profile"));
@@ -85,6 +86,7 @@ const App = () => (
           <BrowserRouter>
             <ScrollToTop />
             <AnalyticsTracker />
+            <RouteSEO />
             <Suspense fallback={<PageFallback />}>
               <Routes>
                 <Route path="/" element={<Index />} />

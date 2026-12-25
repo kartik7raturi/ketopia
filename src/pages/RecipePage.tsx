@@ -109,10 +109,17 @@ const RecipePage = () => {
       />
       <Header />
       <main className="container mx-auto px-4 py-8">
-        <Link to="/recipes" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground mb-6">
-          <ArrowLeft className="h-4 w-4" />
-          Back to recipes
-        </Link>
+        <nav aria-label="Breadcrumb" className="mb-6 text-sm text-muted-foreground">
+          <Link to="/" className="hover:text-foreground">Home</Link>
+          <span aria-hidden="true"> / </span>
+          <Link to="/recipes" className="hover:text-foreground">Keto Recipes</Link>
+          <span aria-hidden="true"> / </span>
+          <span aria-current="page">{recipe.title}</span>
+          <Link to="/recipes" className="ml-4 inline-flex items-center gap-1 hover:text-foreground">
+            <ArrowLeft className="h-4 w-4" />
+            All recipes
+          </Link>
+        </nav>
 
         <article className="max-w-3xl mx-auto">
           {recipe.category && (
@@ -124,7 +131,15 @@ const RecipePage = () => {
           )}
 
           {recipe.image_url && (
-            <img src={recipe.image_url} alt={recipe.title} className="w-full h-64 md:h-96 object-cover rounded-lg mb-8" />
+            <img
+              src={recipe.image_url}
+              alt={`${recipe.title} keto recipe`}
+              width={1200}
+              height={800}
+              fetchPriority="high"
+              loading="eager"
+              className="w-full h-64 md:h-96 object-cover rounded-lg mb-8"
+            />
           )}
 
           <div className="flex flex-wrap items-center gap-6 text-sm text-muted-foreground mb-8 border-y py-4">
@@ -165,6 +180,13 @@ const RecipePage = () => {
                 ))}
               </ol>
             </div>
+          </div>
+
+          <div className="mt-10 pt-6 border-t">
+            <h2 className="text-xl font-semibold mb-2">Plan more keto-friendly meals</h2>
+            <p className="text-sm text-muted-foreground">
+              Find more fast dishes in our <Link to="/quick-meals" className="text-primary underline underline-offset-4">quick keto meal collection</Link>, build a personal menu with the <Link to="/ai-meal-plan" className="text-primary underline underline-offset-4">keto meal planner</Link>, or learn the fundamentals in the <Link to="/course" className="text-primary underline underline-offset-4">Ketopia keto course</Link>.
+            </p>
           </div>
 
           <div className="mt-10 pt-6 border-t">

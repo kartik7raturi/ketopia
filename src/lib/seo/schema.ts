@@ -42,6 +42,9 @@ export function recipeSchema(recipe: {
   cook_time?: number | null;
   servings?: number | null;
   calories?: number | null;
+  protein?: number | null;
+  carbs?: number | null;
+  fat?: number | null;
   category?: string | null;
   created_at?: string;
 }) {
@@ -66,7 +69,16 @@ export function recipeSchema(recipe: {
       position: i + 1,
       text: step,
     })),
-    nutrition: recipe.calories ? { "@type": "NutritionInformation", calories: `${recipe.calories} calories` } : undefined,
+    nutrition:
+      recipe.calories || recipe.protein || recipe.carbs || recipe.fat
+        ? {
+            "@type": "NutritionInformation",
+            ...(recipe.calories != null && { calories: `${recipe.calories} calories` }),
+            ...(recipe.protein != null && { proteinContent: `${recipe.protein} g` }),
+            ...(recipe.carbs != null && { carbohydrateContent: `${recipe.carbs} g` }),
+            ...(recipe.fat != null && { fatContent: `${recipe.fat} g` }),
+          }
+        : undefined,
   };
 }
 
@@ -103,10 +115,5 @@ export function websiteSchema() {
     "@type": "WebSite",
     name: SITE_CONFIG.name,
     url: SITE_CONFIG.url,
-    potentialAction: {
-      "@type": "SearchAction",
-      target: `${SITE_CONFIG.url}/blog?search={search_term_string}`,
-      "query-input": "required name=search_term_string",
-    },
   };
 }

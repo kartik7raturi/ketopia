@@ -16,7 +16,7 @@ export const SITE_CONFIG = {
   locale: "en_US",
   organization: {
     name: "Ketopia",
-    logo: "https://ketopia.online/favicon.ico",
+    logo: "https://ketopia.online/lovable-uploads/322d5eba-ae67-42e5-aa81-3d7061a693bd.png",
     sameAs: [] as string[],
   },
 } as const;

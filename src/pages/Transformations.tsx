@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react';
-import { Helmet } from 'react-helmet-async';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { supabase } from '@/integrations/supabase/client';
@@ -76,14 +75,6 @@ const Transformations = () => {
 
   return (
     <div className="min-h-screen bg-background">
-      <Helmet>
-        <title>Transformations & Success Stories | Ketopia</title>
-        <meta name="description" content="Real transformations from the Ketopia community — before/after photos, weight-loss journeys, and keto tips that work." />
-        <link rel="canonical" href="https://ketopia.online/transformations" />
-        <meta property="og:title" content="Transformations & Success Stories | Ketopia" />
-        <meta property="og:description" content="Real keto transformations and journey tips from the Ketopia community." />
-        <meta property="og:url" content="https://ketopia.online/transformations" />
-      </Helmet>
       <Header />
       <main className="container mx-auto px-4 py-8 max-w-5xl">
         <div className="flex items-start justify-between flex-wrap gap-4 mb-6">
@@ -127,8 +118,8 @@ const Transformations = () => {
               <Card key={s.id} className="overflow-hidden">
                 {(s.before_image_url || s.after_image_url) && (
                   <div className="grid grid-cols-2 bg-secondary/30">
-                    {s.before_image_url && <img src={s.before_image_url} alt="Before" className="w-full h-44 object-cover" loading="lazy" />}
-                    {s.after_image_url && <img src={s.after_image_url} alt="After" className="w-full h-44 object-cover" loading="lazy" />}
+                    {s.before_image_url && <img src={s.before_image_url} alt={`Before photo for ${s.title}`} width={600} height={350} className="w-full h-44 object-cover" loading="lazy" />}
+                    {s.after_image_url && <img src={s.after_image_url} alt={`After photo for ${s.title}`} width={600} height={350} className="w-full h-44 object-cover" loading="lazy" />}
                   </div>
                 )}
                 <CardHeader className="pb-2">

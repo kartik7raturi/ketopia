@@ -12,7 +12,6 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Loader2, Sparkles } from 'lucide-react';
 import { useAuth } from '@/components/auth/AuthContext';
 import { supabase } from '@/integrations/supabase/client';
-import { SEO } from '@/components/seo/SEO';
 
 const AiMealPlan = () => {
   const { user, loading } = useAuth();
@@ -57,7 +56,6 @@ const AiMealPlan = () => {
 
   return (
     <div className="min-h-screen bg-background">
-      <SEO title="AI Keto Meal Planner" description="Get a personalized keto meal plan built around your food preferences, restrictions and goals." path="/ai-meal-plan" />
       <Header />
       <main className="container mx-auto px-4 py-8 max-w-3xl">
         <h1 className="text-3xl font-bold mb-2 flex items-center gap-2"><Sparkles className="h-7 w-7 text-primary" /> AI Keto Meal Planner</h1>

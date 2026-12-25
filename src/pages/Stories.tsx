@@ -340,13 +340,13 @@ const StoryCard = ({ story }: { story: SuccessStory }) => {
                 {story.before_image_url && (
                   <div>
                     <p className="text-xs text-muted-foreground mb-1 font-semibold">BEFORE</p>
-                    <img src={story.before_image_url} alt="Before" className="w-full rounded-lg object-cover aspect-square" />
+                    <img src={story.before_image_url} alt={`Before photo for ${story.title}`} width={600} height={600} loading="lazy" className="w-full rounded-lg object-cover aspect-square" />
                   </div>
                 )}
                 {story.after_image_url && (
                   <div>
                     <p className="text-xs text-muted-foreground mb-1 font-semibold">AFTER</p>
-                    <img src={story.after_image_url} alt="After" className="w-full rounded-lg object-cover aspect-square" />
+                    <img src={story.after_image_url} alt={`After photo for ${story.title}`} width={600} height={600} loading="lazy" className="w-full rounded-lg object-cover aspect-square" />
                   </div>
                 )}
               </div>

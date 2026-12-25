@@ -305,9 +305,9 @@ const RecipeLibrary = () => {
         <div className="text-center mb-12">
           <div className="flex items-center justify-center gap-2 mb-4">
             <ChefHat className={`h-8 w-8 ${dietType === 'pcos' ? 'text-[hsl(var(--pcos-pink))]' : 'text-keto-green'}`} />
-            <h2 className="text-3xl lg:text-4xl font-bold">
+            <h1 className="text-3xl lg:text-4xl font-bold">
               Delicious {dietType.toUpperCase()} Recipes
-            </h2>
+            </h1>
           </div>
           <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
             Discover mouth-watering recipes that keep you healthy while satisfying your cravings.
@@ -346,6 +346,9 @@ const RecipeLibrary = () => {
                       <img 
                         src={contributor.avatar} 
                         alt={contributor.name}
+                        width={32}
+                        height={32}
+                        loading="lazy"
                         className="w-8 h-8 rounded-full object-cover"
                       />
                     )}
@@ -413,6 +416,9 @@ const RecipeLibrary = () => {
                           <img 
                             src={recipe.image_url} 
                             alt={recipe.title}
+                            width={800}
+                            height={450}
+                            loading="lazy"
                             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                           />
                         </div>
@@ -431,6 +437,9 @@ const RecipeLibrary = () => {
                             <img 
                               src={recipe.profiles.avatar_url} 
                               alt={recipe.profiles?.display_name || 'User'}
+                              width={24}
+                              height={24}
+                              loading="lazy"
                               className="w-6 h-6 rounded-full object-cover"
                             />
                           )}
@@ -536,6 +545,9 @@ const RecipeLibrary = () => {
                         <img 
                           src={recipe.image_url} 
                           alt={recipe.title}
+                          width={800}
+                          height={450}
+                          loading="lazy"
                           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                         />
                       </div>
@@ -554,6 +566,9 @@ const RecipeLibrary = () => {
                           <img 
                             src={recipe.profiles.avatar_url} 
                             alt={recipe.profiles?.display_name || 'User'}
+                            width={24}
+                            height={24}
+                            loading="lazy"
                             className="w-6 h-6 rounded-full object-cover"
                           />
                         )}
@@ -662,6 +677,9 @@ const RecipeLibrary = () => {
                         <img 
                           src={recipe.profiles.avatar_url} 
                           alt={recipe.profiles?.display_name || 'User'}
+                          width={24}
+                          height={24}
+                          loading="lazy"
                           className="w-6 h-6 rounded-full object-cover"
                         />
                       )}

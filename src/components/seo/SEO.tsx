@@ -47,7 +47,7 @@ export function SEO({
       <title>{fullTitle}</title>
       <meta name="description" content={fullDescription} />
       <link rel="canonical" href={canonical} />
-      {noindex && <meta name="robots" content="noindex, nofollow" />}
+      {noindex && <meta name="robots" content="noindex, follow" />}
 
       <meta property="og:site_name" content={SITE_CONFIG.name} />
       <meta property="og:title" content={fullTitle} />

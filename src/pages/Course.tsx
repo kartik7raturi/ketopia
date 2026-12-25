@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
-import { Helmet } from 'react-helmet-async';
+import { Link } from 'react-router-dom';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import { supabase } from '@/integrations/supabase/client';
@@ -14,7 +13,6 @@ interface Lesson { id: string; module_id: string; slug: string; title: string; d
 
 const Course = () => {
   const { user } = useAuth();
-  const navigate = useNavigate();
   const [modules, setModules] = useState<Module[]>([]);
   const [lessons, setLessons] = useState<Lesson[]>([]);
   const [hasAccess, setHasAccess] = useState(false);
@@ -39,17 +37,13 @@ const Course = () => {
 
   return (
     <div className="min-h-screen bg-background">
-      <Helmet>
-        <title>Keto Video Course — Master Keto Step by Step | Ketopia</title>
-        <meta name="description" content="Video lessons covering keto basics, meal planning, fat-loss strategies and more. Watch at your own pace." />
-        <link rel="canonical" href="https://ketopia.online/course" />
-        <meta property="og:title" content="Keto Video Course — Master Keto Step by Step" />
-        <meta property="og:description" content="Video lessons covering keto basics, meal planning, fat-loss strategies and more." />
-        <meta property="og:url" content="https://ketopia.online/course" />
-        <meta property="og:type" content="website" />
-      </Helmet>
       <Header />
       <main className="container mx-auto px-4 py-10 max-w-5xl">
+      <nav aria-label="Breadcrumb" className="mb-6 text-sm text-muted-foreground">
+        <Link to="/" className="hover:text-foreground">Home</Link>
+        <span aria-hidden="true"> / </span>
+        <span aria-current="page">Keto Course</span>
+      </nav>
         <div className="flex items-start justify-between flex-wrap gap-4 mb-8">
           <div>
             <div className="inline-flex items-center gap-2 bg-primary/10 text-primary px-3 py-1 rounded-full text-xs font-semibold mb-3">
@@ -59,8 +53,10 @@ const Course = () => {
             <p className="text-muted-foreground mt-2">Video lessons covering everything from keto basics to advanced fat-loss strategies.</p>
           </div>
           {!hasAccess && (
-            <Button onClick={() => navigate('/course-sales')} className="bg-gradient-to-r from-primary to-amber-500">
-              <Crown className="h-4 w-4 mr-2" /> Unlock Course
+            <Button asChild className="bg-gradient-to-r from-primary to-amber-500">
+              <Link to="/course-sales">
+                <Crown className="h-4 w-4 mr-2" /> Unlock Course
+              </Link>
             </Button>
           )}
         </div>

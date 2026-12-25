@@ -59,7 +59,10 @@ const Testimonials = () => {
                 <div className="flex items-center gap-4 mb-4">
                   <img 
                     src={testimonial.image}
-                    alt={testimonial.name}
+                    alt={`Ketopia community member ${testimonial.name}`}
+                    width={64}
+                    height={64}
+                    loading="lazy"
                     className="w-16 h-16 rounded-full object-cover"
                   />
                   <div>

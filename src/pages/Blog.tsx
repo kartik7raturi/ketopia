@@ -1,5 +1,5 @@
 import { useState, useEffect, useMemo } from "react";
-import { useParams, useNavigate } from "react-router-dom";
+import { Link, useParams, useNavigate } from "react-router-dom";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -255,6 +255,10 @@ const Blog = () => {
               <img 
                 src={currentArticle.featured_image_url}
                 alt={currentArticle.title}
+                width={1200}
+                height={800}
+                fetchPriority="high"
+                loading="eager"
                 className="w-full h-64 md:h-96 object-cover rounded-lg mb-8"
               />
             )}
@@ -287,6 +291,9 @@ const Blog = () => {
                         <img
                           src={related.featured_image_url || "https://images.unsplash.com/photo-1490645935967-10de6ba17061?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80"}
                           alt={related.title}
+                          width={400}
+                          height={160}
+                          loading="lazy"
                           className="w-full h-32 object-cover group-hover:scale-105 transition-transform duration-300"
                         />
                       </div>
@@ -295,7 +302,7 @@ const Blog = () => {
                           {related.category}
                         </Badge>
                         <h3 className="font-semibold text-sm leading-snug line-clamp-2">
-                          {related.title}
+                          <Link to={`/blog/${related.slug}`} className="hover:underline">{related.title}</Link>
                         </h3>
                       </CardContent>
                     </Card>
@@ -383,6 +390,9 @@ const Blog = () => {
                   <img 
                     src={article.featured_image_url || "https://images.unsplash.com/photo-1490645935967-10de6ba17061?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80"}
                     alt={article.title}
+                    width={400}
+                    height={192}
+                    loading="lazy"
                     className="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300"
                   />
                   <div className="absolute top-4 left-4">
@@ -394,7 +404,7 @@ const Blog = () => {
                 
                 <CardHeader className="pb-3">
                   <h3 className="font-semibold text-lg leading-tight line-clamp-2">
-                    {article.title}
+                    <Link to={`/blog/${article.slug}`} className="hover:underline">{article.title}</Link>
                   </h3>
                 </CardHeader>
                 

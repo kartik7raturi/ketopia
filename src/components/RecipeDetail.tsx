@@ -144,7 +144,10 @@ const RecipeDetail = ({ recipe, isOpen, onClose }: RecipeDetailProps) => {
             <div className="w-full aspect-video rounded-lg overflow-hidden">
               <img 
                 src={recipe.image_url} 
-                alt={recipe.title}
+                alt={`${recipe.title} keto recipe`}
+                width={1200}
+                height={675}
+                loading="lazy"
                 className="w-full h-full object-cover"
               />
             </div>

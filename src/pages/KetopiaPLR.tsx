@@ -118,6 +118,8 @@ const KetopiaPLR = () => {
                 <img
                   src={productImage}
                   alt="Ketopia PLR — Keto Meal Plans, Coaching Guides, and full PLR business toolkit"
+                  width={800}
+                  height={600}
                   className="w-full h-auto object-contain"
                   loading="eager"
                 />

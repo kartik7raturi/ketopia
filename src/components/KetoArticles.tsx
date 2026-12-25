@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Clock, ArrowRight, BookOpen } from "lucide-react";
 import { useState, useEffect } from "react";
 import { supabase } from "@/integrations/supabase/client";
-import { useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 
 interface Article {
   id: string;
@@ -19,7 +19,6 @@ interface Article {
 const KetoArticles = () => {
   const [articles, setArticles] = useState<Article[]>([]);
   const [loading, setLoading] = useState(true);
-  const navigate = useNavigate();
 
   useEffect(() => {
     fetchArticles();
@@ -54,10 +53,6 @@ const KetoArticles = () => {
       "general": "bg-gray-100 text-gray-700"
     };
     return colors[category.toLowerCase() as keyof typeof colors] || "bg-gray-100 text-gray-700";
-  };
-
-  const handleReadMore = (article: Article) => {
-    navigate(`/blog/${article.slug}`);
   };
 
   const formatDate = (dateString: string) => {
@@ -128,6 +123,9 @@ const KetoArticles = () => {
                     <img 
                       src={article.featured_image_url || "https://images.unsplash.com/photo-1490645935967-10de6ba17061?ixlib=rb-4.0.3&auto=format&fit=crop&w=400&q=80"}
                       alt={article.title}
+                      width={400}
+                      height={192}
+                      loading="lazy"
                       className="w-full h-48 object-cover group-hover:scale-105 transition-transform duration-300"
                     />
                     <div className="absolute top-4 left-4">
@@ -139,7 +137,7 @@ const KetoArticles = () => {
                   
                   <CardHeader className="pb-3">
                     <h3 className="font-semibold text-lg leading-tight line-clamp-2">
-                      {article.title}
+                      <Link to={`/blog/${article.slug}`} className="hover:underline">{article.title}</Link>
                     </h3>
                   </CardHeader>
                   
@@ -153,14 +151,11 @@ const KetoArticles = () => {
                         <Clock className="h-3 w-3" />
                         {formatDate(article.created_at)}
                       </div>
-                      <Button 
-                        variant="ghost" 
-                        size="sm" 
-                        className="group/btn"
-                        onClick={() => handleReadMore(article)}
-                      >
-                        Read More 
-                        <ArrowRight className="h-3 w-3 ml-1 group-hover/btn:translate-x-1 transition-transform" />
+                      <Button variant="ghost" size="sm" className="group/btn" asChild>
+                        <Link to={`/blog/${article.slug}`}>
+                          Read More
+                          <ArrowRight className="h-3 w-3 ml-1 group-hover/btn:translate-x-1 transition-transform" />
+                        </Link>
                       </Button>
                     </div>
                   </CardContent>
@@ -169,13 +164,11 @@ const KetoArticles = () => {
             </div>
 
             <div className="text-center">
-              <Button 
-                size="lg" 
-                className="gap-2"
-                onClick={() => navigate('/blog')}
-              >
-                <BookOpen className="h-4 w-4" />
-                View All Articles
+              <Button size="lg" className="gap-2" asChild>
+                <Link to="/blog">
+                  <BookOpen className="h-4 w-4" />
+                  View All Articles
+                </Link>
               </Button>
             </div>
           </>

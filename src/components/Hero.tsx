@@ -92,6 +92,10 @@ const Hero = () => {
               <img 
                 src={heroImage} 
                 alt="Fresh keto ingredients" 
+                width={1200}
+                height={800}
+                fetchPriority="high"
+                loading="eager"
                 className="w-full h-[450px] object-cover"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent" />

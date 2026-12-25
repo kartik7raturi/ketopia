@@ -67,6 +67,9 @@ export const AdvertisementBanner = () => {
           <img
             src={currentAd.image_url}
             alt={currentAd.title}
+            width={1200}
+            height={200}
+            loading="lazy"
             className="w-full h-full object-cover"
           />
           <div className="absolute inset-0 bg-gradient-to-r from-black/20 to-transparent" />

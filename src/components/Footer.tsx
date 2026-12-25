@@ -45,6 +45,9 @@ const Footer = () => {
             <ul className="space-y-2 text-sm text-muted-foreground">
               <li><Link to="/guide" className="hover:text-keto-green transition-colors">Keto Guide</Link></li>
               <li><Link to="/blog" className="hover:text-keto-green transition-colors">Blog</Link></li>
+              <li><Link to="/course" className="hover:text-keto-green transition-colors">Keto Course</Link></li>
+              <li><Link to="/quick-meals" className="hover:text-keto-green transition-colors">Quick Keto Meals</Link></li>
+              <li><Link to="/ai-meal-plan" className="hover:text-keto-green transition-colors">Personalized Keto Meal Planner</Link></li>
               <li><Link to="/stories" className="hover:text-keto-green transition-colors">Success Stories</Link></li>
               <li><Link to="/pricing" className="hover:text-keto-green transition-colors">Pricing</Link></li>
               <li><Link to="/vip-upgrade" className="hover:text-keto-green transition-colors">VIP Upgrade</Link></li>
@@ -70,6 +73,14 @@ const Footer = () => {
         </div>
 
         <div className="border-t pt-8">
+          <div className="max-w-4xl mx-auto mb-6 text-xs leading-relaxed text-muted-foreground text-center">
+            <p>
+              Ketopia's editorial team creates practical keto recipes and educational resources. Nutrition values are estimates and can vary by ingredients and preparation. Site content is for general information only, not medical advice; talk with a qualified healthcare professional before making significant dietary changes.
+            </p>
+            <p className="mt-2">
+              Learn <Link to="/about" className="underline hover:text-foreground">about Ketopia</Link>, read our <Link to="/privacy" className="underline hover:text-foreground">Privacy Policy</Link> and <Link to="/terms" className="underline hover:text-foreground">Terms</Link>, or <Link to="/contact" className="underline hover:text-foreground">contact our team</Link>.
+            </p>
+          </div>
           <p className="text-xs text-muted-foreground text-center mb-4">
             These earnings are not representative of every participant's experience. Individual results may vary based on effort, consistency, and other factors. This product does not guarantee income or specific health outcomes.
           </p>

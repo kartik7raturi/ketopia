@@ -87,7 +87,7 @@ const Shop = () => {
               </div>
 
               <div className="flex items-center justify-center">
-                <img src={supplementImg} alt="Keto BHB Supplement" className="h-48 md:h-64 object-contain rounded-xl" />
+                <img src={supplementImg} alt="Keto BHB supplement bottle" width={400} height={400} loading="lazy" className="h-48 md:h-64 object-contain rounded-xl" />
               </div>
 
               <ul className="flex flex-wrap justify-center gap-3 text-sm">
@@ -185,7 +185,7 @@ const Shop = () => {
                     <p className="text-lg font-semibold">{opt.bottles} {opt.bottles === 1 ? 'Bottle' : 'Bottles'}</p>
                     
                     <div className="flex items-center justify-center">
-                      <img src={supplementImg} alt="Keto BHB Supplement" className="h-24 md:h-28 object-contain" />
+                      <img src={supplementImg} alt="Keto BHB supplement bottle" width={400} height={400} loading="lazy" className="h-24 md:h-28 object-contain" />
                     </div>
 
                     <div>
