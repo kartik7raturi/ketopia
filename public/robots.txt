@@ -21,3 +21,4 @@ Disallow: /custom-plan
 Disallow: /course/
 
 Sitemap: https://ketopia.online/sitemap.xml
+Sitemap: https://ketopia.online/api/recipes-sitemap
