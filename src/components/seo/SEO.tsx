@@ -24,8 +24,7 @@ interface SEOProps {
 /**
  * Drop this at the top of every route's JSX. It's the single source of truth
  * for <title>, canonical URL, Open Graph, Twitter Card, and JSON-LD on that
- * page. Uses react-helmet-async, so it must render underneath the
- * <HelmetProvider> in App.tsx (already wired up).
+ * page. Uses react-helmet-async under the single <HelmetProvider> in main.tsx.
  */
 export function SEO({
   title,
